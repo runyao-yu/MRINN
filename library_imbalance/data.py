@@ -10,36 +10,6 @@ from sklearn.preprocessing import RobustScaler
 
 import holidays
 
-def load_data(
-    repo_id="RunyaoYu/Imbalance",
-    filename="imbalance_data.csv",
-    download=True
-):
-
-    if download:
-        csv_path = hf_hub_download(repo_id=repo_id, filename=filename, repo_type="dataset")
-    else:
-        csv_path = filename
-
-    df = pd.read_csv(csv_path, index_col=0)
-
-    # Convert to datetime (if not already)
-    df["Time [UTC] start"] = pd.to_datetime(df["Time [UTC] start"], errors ="coerce", utc=True)
-    df["Time [UTC] end"] = pd.to_datetime(df["Time [UTC] end"], errors ="coerce", utc=True)
-
-    # convert to Europe/Vienna for local calendar features
-    ts = df["Time [UTC] start"].dt.tz_convert("Europe/Vienna")
-    df["quarter_hour_of_day"] = (ts.dt.hour * 4 + (ts.dt.minute // 15)).astype("int16")
-    df["day_of_week"] = ts.dt.dayofweek.astype("int8")
-    df["month_of_year"] = ts.dt.month.astype("int8")
-    at_holidays = holidays.country_holidays("AT")
-    df["is_holiday_AT"] = ts.dt.date.map(lambda d: int(d in at_holidays)).astype("int8")
-
-    # Remove Unnamed Columns (if any)
-    df = df.loc[:, ~df.columns.str.contains(r"^Unnamed")]
-
-    return df
-
 
 def load_data(feats_prices, feats_capacities, feats_volume, label, path):
 

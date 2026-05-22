@@ -3,6 +3,7 @@ A Market-Rule-Informed Neural Network for Efficient Imbalance Electricity Price 
 
 Project page: https://runyao-yu.github.io/MRINN/
 
+Paper link: https://arxiv.org/abs/2605.09061
 
 ![Description of Image](static/images/MRINN_model.png)
 

@@ -1,6 +1,7 @@
 import os
 import random
 import re
+import time
 import numpy as np
 
 from typing import List, Dict
@@ -758,6 +759,11 @@ def make_inference(X_test, lags, quantiles, mode='FullFeature'):
                                             custom_objects={"safe_div_pair": safe_div_pair, "gate_second": gate_second, "gate_first": gate_first},
                                             compile=False
     )
-    y_pred_scaled = best_model.predict(to_model_inputs(X_test, lags=lags, mode=mode), verbose=0)  # (N,Q)
+    train_start = time.perf_counter()
+    y_pred_scaled = best_model.predict(to_model_inputs(X_test, lags=lags, mode=mode), verbose=0, batch_size=1024,)  # (N,Q)
+    print("Inference time:", time.perf_counter() - train_start)
+
     yqs = [y_pred_scaled[:, j] for j in range(len(quantiles))]
+    
+    
     return yqs

@@ -1,9 +1,11 @@
 # MRINN
 A Market-Rule-Informed Neural Network for Efficient Imbalance Electricity Price Forecasting
 
+**Accepted to Advanced Engineering Informatics 2026 (IF=11.5)**.
+
 Project page: https://runyao-yu.github.io/MRINN/
 
-Paper link: https://arxiv.org/abs/2605.09061
+Paper link: https://www.sciencedirect.com/science/article/pii/S1474034626007755
 
 ![Description of Image](static/images/MRINN_model.png)
 
